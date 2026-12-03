@@ -36,6 +36,15 @@ h1{
     margin:30px 0;
 }
 
+.placarPartida{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    font-size:30px;
+    font-weight:bold;
+    margin:30px 0;
+}
+
 .escolhas{
     display:flex;
     justify-content:space-around;
@@ -45,6 +54,16 @@ h1{
 .card{
     background:#374151;
     padding:20px;
+    width:220px;
+    border-radius:15px;
+}
+
+.cardPartida{
+    display:flex;
+    justify-self:center;
+    justify-content: center;
+    background:#374151;
+    padding:5px;
     width:220px;
     border-radius:15px;
 }

@@ -57,13 +57,12 @@ resultado.textContent = "O Vencedor foi: "
 let placarJogador = document.getElementById("placarJogador");
 let placarComputador = document.getElementById("placarComputador");
 
+let placarJogadorPartida = document.getElementById("placarJogadorPartida");
+let placarComputadorPartida = document.getElementById("placarComputadorPartida");
 
 // <======Lógica do jogo======>
 
 function jogar(escolhaJogador) {
-
-    carregarVolume()
-
     if (musicaLigada) {
         somTheme.play();
     };
@@ -74,6 +73,10 @@ function jogar(escolhaJogador) {
     let escolhaComputador = opcoes[i];
     textoEscolhaJogador.textContent = escolhaJogador;
     textoEscolhaComputador.textContent = escolhaComputador;
+
+    if (vencedorPartida === "jogador" || vencedorPartida === "computador") {
+        return
+    }
 
     if (escolhaJogador == escolhaComputador) {
         vencedor = "empate"
@@ -93,6 +96,13 @@ function jogar(escolhaJogador) {
 let pontosJogador = 0;
 let pontosComputador = 0;
 
+let pontosJogadorPartida = 0;
+let pontosComputadorPartida = 0;
+
+let vencedorPartida;
+
+let botoes = [botaoPapel, botaoPedra, botaoTesoura]
+
 function atualizarPontos(vencedor) {
     if (vencedor == "jogador") {
         pontosJogador++;
@@ -102,6 +112,24 @@ function atualizarPontos(vencedor) {
 
     placarJogador.textContent = pontosJogador;
     placarComputador.textContent = pontosComputador;
+
+    encerrarPartida();
+}
+
+function encerrarPartida() {
+    if (pontosJogador == 3) {
+        vencedorPartida = "jogador"
+        pontosJogadorPartida++;
+    } else if (pontosComputador === 3) {
+        vencedorPartida = "computador"
+        pontosComputadorPartida++;
+    }
+
+    if (vencedorPartida == "jogador" || vencedorPartida == "computador") {
+        botoes.forEach(function (botao) {
+            botao.disabled = true;
+        });
+    }
 }
 
 // <======Interface======>
@@ -119,6 +147,16 @@ function mostrarResultado(vencedor) {
         resultado.textContent = "Empate!";
         tocarDraw();
     }
+    if (vencedorPartida === undefined) {
+        return
+    }
+    if (vencedorPartida == "jogador") {
+        resultado.textContent = "O jogador venceu a partida!";
+        placarJogadorPartida.textContent = pontosJogadorPartida
+    } else {
+        resultado.textContent = "O computador venceu a partida!";
+        placarComputadorPartida.textContent = pontosComputadorPartida
+    }
 }
 
 /// <======Reiniciar Jogo======>
@@ -126,6 +164,7 @@ function mostrarResultado(vencedor) {
 function reiniciarJogo() {
     pontosJogador = 0;
     pontosComputador = 0;
+    vencedorPartida = undefined;
 
     placarJogador.textContent = pontosJogador;
     placarComputador.textContent = pontosComputador;
@@ -134,4 +173,8 @@ function reiniciarJogo() {
 
     textoEscolhaJogador.textContent = "";
     textoEscolhaComputador.textContent = "";
+
+    botoes.forEach(function (botao) {
+        botao.disabled = false;
+    });
 }

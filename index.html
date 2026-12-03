@@ -1,58 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jokenpô 🎮</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="game">
+    <div class="game">
 
-    <h1>Pedra Papel Tesoura</h1>
+        <h1>Pedra Papel Tesoura</h1>
 
-    <h2 id="resultado">Escolha uma opção</h2>
+        <h2 id="resultado">Escolha uma opção</h2>
 
-    <div class="placar">
-        <span id="placarJogador">0</span>
-        <span>VS</span>
-        <span id="placarComputador">0</span>
-    </div>
-
-    <div class="escolhas">
-
-        <div class="card">
-            <h3>Você</h3>
-            <span id="escolha-jogador"></span>
+        <div class="cardPartida">
+            <div class="placar">
+                <span id="placarJogador">0</span>
+                <span>VS</span>
+                <span id="placarComputador">0</span>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>Computador</h3>
-            <span id="escolha-computador"></span>
+
+        <h3>Placar de Partidas</h3>
+
+        <div class="cardPartida">
+            <div class="placarPartida">
+                <span id="placarJogadorPartida">0</span>
+                <span>VS</span>
+                <span id="placarComputadorPartida">0</span>
+            </div>
+        </div>
+
+        <div class="escolhas">
+
+            <div class="card">
+                <h3>Você</h3>
+                <span id="escolha-jogador"></span>
+            </div>
+
+            <div class="card">
+                <h3>Computador</h3>
+                <span id="escolha-computador"></span>
+            </div>
+
+        </div>
+
+        <div class="botoes">
+            <button id="pedra">🧱</button>
+            <button id="papel">📄</button>
+            <button id="tesoura">✂️</button>
+        </div>
+
+        <button id="reiniciar">Reiniciar</button>
+
+        <button id="silencioso">🔇</button>
+
+        <div class="volume">
+            <span>🔈</span>
+            <input type="range" id="controle" min="0" max="100" value="50">
+            <span>🔊</span>
         </div>
 
     </div>
 
-    <div class="botoes">
-        <button id="pedra">🧱</button>
-        <button id="papel">📄</button>
-        <button id="tesoura">✂️</button>
-    </div>
-
-    <button id="reiniciar">Reiniciar</button>
-
-    <button id="silencioso">🔇</button>
-  
-    <div class="volume">
-    <span>🔈</span>
-    <input type="range" id="controle" min="0" max="100" value="50">
-    <span>🔊</span>
-</div>
-
-</div>
-
-<script src="script/audio.js"></script>
-<script src="script/script.js"></script>
+    <script src="script/audio.js"></script>
+    <script src="script/script.js"></script>
 
 </body>

@@ -37,6 +37,8 @@ function carregarVolume() {
     }
 }
 
+carregarVolume()
+
 // <======Funções dos Sons======>
 
 function tocarHover() {
