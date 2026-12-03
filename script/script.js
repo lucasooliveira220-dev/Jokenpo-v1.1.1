@@ -8,40 +8,40 @@ let botaoSilenciar = document.getElementById("silencioso");
 
 // <======Eventos dos botões======>
 
-botaoPedra.addEventListener("click", function() {
+botaoPedra.addEventListener("click", function () {
     tocarClick();
     jogar("Pedra");
 });
 
-botaoPedra.addEventListener("mouseenter", function() {
+botaoPedra.addEventListener("mouseenter", function () {
     tocarHover();
 });
 
-botaoPapel.addEventListener("click", function() {
+botaoPapel.addEventListener("click", function () {
     tocarClick();
     jogar("Papel");
 });
 
 
-botaoTesoura.addEventListener("click", function() {
+botaoTesoura.addEventListener("click", function () {
     tocarClick();
     jogar("Tesoura");
 });
 
-botaoTesoura.addEventListener("mouseenter", function() {
+botaoTesoura.addEventListener("mouseenter", function () {
     tocarHover();
 });
 
-botaoReiniciar.addEventListener("click", function() {
+botaoReiniciar.addEventListener("click", function () {
     tocarClick();
     reiniciarJogo();
 });
 
-botaoReiniciar.addEventListener("mouseenter", function() {
+botaoReiniciar.addEventListener("mouseenter", function () {
     tocarHover();
 });
 
-botaoSilenciar.addEventListener("click", function() {
+botaoSilenciar.addEventListener("click", function () {
     tocarClick();
     pararMusica();
 });
@@ -62,6 +62,8 @@ let placarComputador = document.getElementById("placarComputador");
 
 function jogar(escolhaJogador) {
 
+    carregarVolume()
+
     if (musicaLigada) {
         somTheme.play();
     };
@@ -77,11 +79,11 @@ function jogar(escolhaJogador) {
         vencedor = "empate"
     }
     else if ((escolhaJogador == "Papel" && escolhaComputador == "Pedra") ||
-            (escolhaJogador == "Pedra" && escolhaComputador == "Tesoura") ||
-            (escolhaJogador == "Tesoura" && escolhaComputador == "Papel")) {
-                vencedor = "jogador"
-        }
-    else { vencedor = "computador"}
+        (escolhaJogador == "Pedra" && escolhaComputador == "Tesoura") ||
+        (escolhaJogador == "Tesoura" && escolhaComputador == "Papel")) {
+        vencedor = "jogador"
+    }
+    else { vencedor = "computador" }
     atualizarPontos(vencedor);
     mostrarResultado(vencedor);
 }
@@ -114,8 +116,8 @@ function mostrarResultado(vencedor) {
         placarComputador.textContent = pontosComputador
         tocarLose();
     } else {
-       resultado.textContent = "Empate!";
-       tocarDraw();
+        resultado.textContent = "Empate!";
+        tocarDraw();
     }
 }
 

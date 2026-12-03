@@ -16,20 +16,25 @@ let musicaLigada = true;
 
 let controleVolume = document.getElementById("controle");
 
-const sons = [somTheme,somClick,somDraw,somLose,somHover,somWin];
+const sons = [somTheme, somClick, somDraw, somLose, somHover, somWin];
 
-controleVolume.addEventListener("input", function() {
-      if (localStorage.getIt)
-      
-      let valor = controleVolume.valueAsNumber / 100;
-      for (const som of sons) {
+controleVolume.addEventListener("input", function () {
+    var valor = controleVolume.valueAsNumber / 100;
+    for (const som of sons) {
         som.volume = valor;
-      }
-      localStorage.setItem("volume", valor);
+    }
+    localStorage.setItem("volume", valor);
 });
 
-function salvarSom() {
-  
+function carregarVolume() {
+    let volumeSalvo = localStorage.getItem("volume");
+
+    if (volumeSalvo !== null) {
+        for (const som of sons) {
+            som.volume = Number(volumeSalvo);
+            controleVolume.value = volumeSalvo * 100;
+        }
+    }
 }
 
 // <======Funções dos Sons======>
